@@ -136,12 +136,15 @@ const faqsField = { admin: { initCollapsed: true } }
 
 /** What the admin sees as the row is added: Payload's own reducer output, untouched. */
 function addRowTheDefaultWay(): FormState {
-  return fieldReducer({ faqs: { value: 0, rows: [], valid: true } }, {
-    subFieldState: faqRow,
-    path: 'faqs',
-    rowIndex: 0,
-    type: 'ADD_ROW',
-  })
+  return fieldReducer(
+    { faqs: { value: 0, rows: [], valid: true } },
+    {
+      subFieldState: faqRow,
+      path: 'faqs',
+      rowIndex: 0,
+      type: 'ADD_ROW',
+    },
+  )
 }
 
 test('ADD_ROW leaves `collapsed` off the new row, which is what lets the server decide it', () => {
@@ -178,14 +181,23 @@ test('a marked row survives the merge with its typed answer intact', () => {
 
   // Build the server's row metadata the way fieldSchemasToFormState does, from the client's row:
   // `isRowCollapsed()` says false, and the emitter only writes the key when it is true.
-  const collapsed = isRowCollapsed({ field: faqsField, previousRow: current.faqs.rows![0], row: { id } })
+  const collapsed = isRowCollapsed({
+    field: faqsField,
+    previousRow: current.faqs.rows![0],
+    row: { id },
+  })
   const serverRow = { ...(collapsed ? { collapsed: true } : {}), id, isLoading: false }
 
   const merged = mergeServerFormState({
     currentState: current,
     incomingState: {
       // Validation disagrees with the typed answer; it must not delete it either.
-      'faqs.0.answer': { errorMessage: 'Required at save', initialValue: null, valid: false, value: null },
+      'faqs.0.answer': {
+        errorMessage: 'Required at save',
+        initialValue: null,
+        valid: false,
+        value: null,
+      },
       faqs: { rows: [serverRow], value: 1 },
     },
   })
