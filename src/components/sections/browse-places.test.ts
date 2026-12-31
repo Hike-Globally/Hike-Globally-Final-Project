@@ -113,7 +113,7 @@ test('the carousel keeps card links clickable while still supporting drag', () =
   }
 })
 
-test('homepage glass cards use faint blurred category photos while other places pages keep their photos', () => {
+test('homepage glass cards omit category photos while other places pages keep their photos', () => {
   const css = read('src/components/sections/browse-places.css')
   const card = read('src/components/cards/place-category-card.tsx')
   const carousel = read('src/components/sections/browse-places.tsx')
@@ -123,15 +123,15 @@ test('homepage glass cards use faint blurred category photos while other places 
   assert.match(glassRule, /backdrop-filter:\s*blur\(/)
   assert.match(glassRule, /--place-accent-lt/)
   assert.match(glassRule, /transparent/)
-  const imageRule = css.match(/\.browse-places__image--glass,[\s\S]*?\{([^}]+)\}/)?.[1]
-  assert.ok(imageRule)
-  assert.match(imageRule, /opacity:\s*0\.12/)
-  assert.match(imageRule, /filter:\s*blur\(1px\)/)
+  assert.doesNotMatch(css, /browse-places__image--glass/)
   assert.match(card, /getPlaceTheme\(category\.value\)\.accentLt/)
   assert.match(carousel, /<PlaceCategoryCard[\s\S]*?\s+glass\s/)
   assert.match(card, /glass = false/)
+  // The image is not rendered for the homepage variant, so it neither appears
+  // nor downloads; photo cards on the category pages still use it.
+  assert.match(card, /\{!glass && \(\s*<Image/)
   assert.match(card, /src=\{category\.image\}/)
-  assert.match(card, /glass && 'browse-places__image--glass'/)
+  assert.doesNotMatch(card, /browse-places__image--glass/)
   assert.match(card, /!glass && <span className="browse-places__scrim"/)
   for (const category of placeCategories) {
     assert.ok(existsSync(path.join(repoRoot, 'public', category.image)), `${category.label} image exists`)
@@ -190,7 +190,7 @@ test('the category page hero links nowhere but home and the places index', () =>
   assert.doesNotMatch(hero, /<Link[^>]*href=\{[^}]*category/)
 })
 
-test('PlaceCategoryCard always contains its fill image so related cards never cover the hero', () => {
+test('PlaceCategoryCard keeps photo cards contained so related cards never cover the hero', () => {
   const card = read('src/components/cards/place-category-card.tsx')
   const browseCss = read('src/components/sections/browse-places.css')
   const placesCss = read('src/app/(frontend)/places/places.css')
@@ -198,9 +198,9 @@ test('PlaceCategoryCard always contains its fill image so related cards never co
   // `PlaceCategoryCard` is rendered on `/places/<category>` without `BrowsePlaces`
   // (the homepage marquee). Importing `browse-places.css` from the card itself
   // ensures `.browse-places__card` styles are always loaded on category pages;
-  // otherwise `<Image fill />` has no positioned ancestor and attaches to the
-  // initial viewport directly over the hero, turning hero clicks into category
-  // navigations.
+  // otherwise a photo card's `<Image fill />` has no positioned ancestor and
+  // attaches to the initial viewport directly over the hero, turning hero clicks
+  // into category navigations.
   assert.match(card, /import ['"]@\/components\/sections\/browse-places\.css['"]/)
   assert.match(card, /browse-places__card[^'"]*relative[^'"]*overflow-hidden/)
 

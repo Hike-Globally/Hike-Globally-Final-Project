@@ -18,8 +18,9 @@ import '@/components/sections/browse-places.css'
  * `overflow: hidden`, scrim, typography) — without it, Next's `<Image fill />`
  * has no positioned ancestor on `/places/<category>` and stretches over the
  * initial viewport (covering the hero with a clickable link to another category).
- * The photograph is decorative (`alt=""`) because the visible title is the
- * accessible name of the link.
+ * On photo cards the photograph is decorative (`alt=""`) because the visible
+ * title is the accessible name of the link. The homepage's `glass` variant
+ * omits the photograph and uses the card's dark surface instead.
  */
 export function PlaceCategoryCard({
   category,
@@ -32,7 +33,7 @@ export function PlaceCategoryCard({
   category: PlaceCategory
   index: number
   priority?: boolean
-  /** The homepage carousel uses a subtle frosted photograph. */
+  /** The homepage carousel uses a dark glass surface without a photograph. */
   glass?: boolean
   /** Duplicated marquee cards are hidden from assistive tech and tab order. */
   decorative?: boolean
@@ -53,16 +54,18 @@ export function PlaceCategoryCard({
           : undefined
       }
     >
-      <Image
-        src={category.image}
-        alt=""
-        fill
-        sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 28vw, (min-width: 640px) 42vw, 82vw"
-        priority={priority}
-        draggable={false}
-        aria-hidden="true"
-        className={cn('browse-places__image object-cover', glass && 'browse-places__image--glass')}
-      />
+      {!glass && (
+        <Image
+          src={category.image}
+          alt=""
+          fill
+          sizes="(min-width: 1536px) 22vw, (min-width: 1024px) 28vw, (min-width: 640px) 42vw, 82vw"
+          priority={priority}
+          draggable={false}
+          aria-hidden="true"
+          className="browse-places__image object-cover"
+        />
+      )}
       {!glass && <span className="browse-places__scrim" aria-hidden="true" />}
 
       <div className="browse-places__card-top" aria-hidden="true">
