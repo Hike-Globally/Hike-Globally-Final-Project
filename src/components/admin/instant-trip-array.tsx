@@ -8,7 +8,9 @@ import InstantTripArrayClient from './instant-trip-array-client'
 /** Prepare an empty row with the form, rather than waiting for a server round trip on Add. */
 export default async function InstantTripArray(props: ArrayFieldServerProps) {
   const { clientField, field, permissions, readOnly, req } = props
-  const schemaPath = props.schemaPath ?? `trips.${field.name}`
+  // `schemaPath` is normally supplied by Payload. Keep the fallback collection-aware because this
+  // component is also used by the shared FAQ arrays on Blog and News documents.
+  const schemaPath = props.schemaPath ?? `${props.collectionSlug ?? 'trips'}.${field.name}`
   const template = await fieldSchemasToFormState({
     fields: field.fields,
     fieldSchemaMap: props.fieldSchemaMap,

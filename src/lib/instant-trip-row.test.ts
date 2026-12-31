@@ -53,6 +53,8 @@ test('first highlight, itinerary day and content section have editable state wit
       note: emptyText,
     },
     contentSections: template,
+    faqs: { question: emptyText, answer: emptyText },
+    packingList: { item: emptyText, category: emptyText },
   }
   for (const [path, row] of Object.entries(templates)) {
     const next = addRow({}, 0, path, row)
