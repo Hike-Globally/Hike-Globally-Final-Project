@@ -14,12 +14,13 @@
   text-align: center;
 }
 
+/* The archive title is a hero heading: `.hero-title` on the markup brings the
+   homepage hero's type (Cal Sans, 42 → 72px) and the shared measure. Only the
+   ink colour and the balanced wrap are this page's own — a font size written
+   here would silently outvote the shared role, which is exactly how the two
+   archives drifted away from every other hero. */
 .blog-archive-intro h1 {
   color: inherit;
-  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  line-height: 1.06;
   text-wrap: balance;
 }
 

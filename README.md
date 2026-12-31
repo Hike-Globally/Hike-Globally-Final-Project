@@ -106,14 +106,16 @@ site's hero, not a special case:
 | Class              | What it is                                                                                       |
 | ------------------ | ------------------------------------------------------------------------------------------------ |
 | `.hero-region`     | The band: exactly one viewport tall (`--hero-min-height: 100svh`), never shorter than its copy.  |
-| `.hero-title`      | The h1: the display face at `min(clamp(42px … 72px), 53svh - 14.25rem)` — 42px on a phone, 72px on a desktop, capped by height so a short screen keeps the copy visible. |
-| `.hero-title i`    | The italic accent line an editor writes as `<i>…</i>` in a heading — `display: block`, so it is always the second line. |
+| `.hero-title`      | The h1: **Cal Sans 400**, tracked `-0.005em`, line-height 1.1, at `min(clamp(42px … 72px), 53svh - 14.25rem)` — 42px on a phone, 72px on a desktop, capped by height so a short screen keeps the copy visible. The face is part of the role, not a utility beside it, so a hero heading cannot come out in the display serif or an archive's semi-bold. |
+| `.hero-title i`<br>`.hero-title em` | The italic accent line — `<i>…</i>` written by an editor in a heading, or `<em>…</em>` in a hand-authored one. `display: block`, so it is always the second line, set in Instrument Serif. |
 | `.hero-description`| The standfirst: the lead role (17px → 18px, 1.7).                                                |
 
-They cover the homepage, CMS `hero` blocks, `/trips`, `/destinations`, `/blog`, the trip /
-destination / article mastheads and the page header behind `/inquiry`. Use them (not a bespoke
-size) for any hero added later; the values live in `@theme` as `--hero-min-height`,
-`--hero-title-size` and `--hero-title-accent-size`.
+They cover the homepage, CMS `hero` blocks, `/trips`, `/destinations`, `/places`, `/authors`, the
+trip / destination / article / news mastheads, the `/blog` and `/news` archive intros, About,
+Contact, the legal pages, the sitemap and the page header behind `/inquiry`. Put `hero-title` on the
+`h1` and keep any page-local CSS to colour and measure — a `font-size` written in a page's own
+sheet outranks the role. The values live in `@theme` as `--hero-min-height`, `--hero-title-size`
+and `--hero-title-accent-size`.
 
 ## SEO
 

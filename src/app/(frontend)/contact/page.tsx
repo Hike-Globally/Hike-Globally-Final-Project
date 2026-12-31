@@ -50,10 +50,10 @@ export default async function ContactPage() {
             <p className="info-kicker light">
               WE’RE HERE TO HELP <span> / GET IN TOUCH</span>
             </p>
-            <h1>
-              Every journey starts
-              <br />
-              <em>with a hello.</em>
+            {/* `.hero-title` = the homepage hero's type; the accent line becomes
+                the second line through the role's `display: block`. */}
+            <h1 className="hero-title">
+              Every journey starts <em>with a hello.</em>
             </h1>
             <p className="info-hero__lead">
               A question, a place on your mind, or a trip you can’t stop thinking about. We’re

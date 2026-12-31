@@ -41,10 +41,11 @@ export default function AboutPage() {
             <p className="info-kicker light">
               THE STORY BEHIND THE JOURNEY <span> / 01</span>
             </p>
-            <h1>
-              For the places
-              <br />
-              <em>that move you.</em>
+            {/* `.hero-title` = the homepage hero's type. The accent line breaks
+                onto its own line through the role's `display: block`, so this
+                heading needs no `<br />` of its own. */}
+            <h1 className="hero-title">
+              For the places <em>that move you.</em>
             </h1>
             <p className="info-hero__lead">
               The world is wonderfully wide. We make finding your way into it a little simpler.

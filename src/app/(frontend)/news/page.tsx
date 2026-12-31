@@ -52,7 +52,7 @@ export default async function NewsPage({ searchParams }: ArchiveProps) {
   return (
     <div data-news-page="">
       <header className="blog-archive-intro">
-        <h1>{dict.news.listingTitle}</h1>
+        <h1 className="hero-title mx-auto">{dict.news.listingTitle}</h1>
         <p>{dict.news.listingSubtitle}</p>
       </header>
 

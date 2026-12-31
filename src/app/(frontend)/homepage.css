@@ -7,10 +7,10 @@
    `.hero-title`, `.hero-description`) and every page's hero reads the same
    tokens. What stays here is the rest of the homepage's type scale.
 
-   One hero rule *is* homepage-only: `Hero` adds `hero-title--cal` to this
-   page's h1, so the first line ("Discover Global") is Cal Sans up there while
-   the `<i>` accent line under it stays Instrument Serif. Every other hero is
-   all Instrument Serif. */
+   The Cal Sans headline is no longer homepage-only: it lives on the shared
+   `.hero-title` role, so every hero's first line matches "Discover Global"
+   while its `<i>` accent line stays Instrument Serif everywhere too. What is
+   left here is the rest of the homepage's own type scale. */
 
 [data-homepage] {
   /* Larger responsive headlines, without changing body or card typography. */

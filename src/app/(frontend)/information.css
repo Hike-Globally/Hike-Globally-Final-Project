@@ -60,7 +60,10 @@
 .info-kicker.light span {
   color: rgba(255, 255, 255, 0.7);
 }
-.info-page h1,
+/* `h1` is deliberately absent: every `.info-page` h1 is a hero heading and takes
+   its type from the shared `.hero-title` role in globals.css. Listing it here
+   would outvote that role on specificity (`a class + an element beats a single
+   class`) and quietly re-split the site's heroes. */
 .info-page h2,
 .contact-form-heading h3 {
   font-family: var(--font-display);
@@ -68,8 +71,7 @@
   letter-spacing: -0.025em;
 }
 .info-page h1 {
-  font-size: clamp(3.8rem, 8vw, 7.7rem);
-  line-height: 0.93;
+  /* Spacing only — the headline's face and size belong to `.hero-title`. */
   margin: 1.5625rem 0;
 }
 .info-page h1 em,
@@ -352,7 +354,7 @@
   padding: 10rem 0 4.6875rem;
 }
 .legal-hero h1 {
-  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  /* margin only: the face and size come from `.hero-title` on the markup */
   margin: 2.8125rem 0 1.125rem;
 }
 .legal-hero p:not(.info-kicker) {
