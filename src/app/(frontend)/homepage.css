@@ -53,11 +53,14 @@
    `.hero-description` from `globals.css`: one full-screen band, the 42 → 72px
    display headline and its Instrument Serif italic accent line. On the
    homepage, the hero standfirst steps down from `--text-lead` to `--text-body`
-   to match the reduced section intros below it. */
-[data-homepage] .hero-title i {
-  color: #C24B38;
-}
+   to match the reduced section intros below it.
 
+   The accent line deliberately has no colour of its own here. It used to be set
+   to `#C24B38`, which read as a third colour on the page and put a destructive
+   role (`--hg-red`, per docs/design/design-system.md) into a headline. The `<i>`
+   now inherits the heading's own colour, exactly as it does on every other hero
+   — so "Discover Global" and "Adventures with Hike Globally" always match,
+   image hero (`text-white`) or not (`text-ink`). */
 [data-homepage] .hero-description {
   font-size: var(--home-hero-description-size);
   line-height: var(--text-body--line-height);
