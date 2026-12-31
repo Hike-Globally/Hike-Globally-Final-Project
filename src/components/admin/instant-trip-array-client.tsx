@@ -5,7 +5,7 @@ import { FormContext } from '@payloadcms/ui/forms/Form'
 import type { ArrayFieldClientProps, FormState } from 'payload'
 import { useCallback } from 'react'
 
-import { prepareInstantTripRow } from '@/lib/instant-trip-row'
+import { markAddedRowReady, prepareInstantTripRow } from '@/lib/instant-trip-row'
 
 export default function InstantTripArrayClient({
   template,
@@ -25,9 +25,9 @@ export default function InstantTripArrayClient({
         rowIndex,
         subFieldState: prepareInstantTripRow(template, args.path, rowIndex),
       })
-      const row = next[args.path].rows![rowIndex]
-      row.isLoading = false
-      row.collapsed = false
+      // `collapsed: false` is the part that stops the row snapping shut again — see
+      // markAddedRowReady().
+      markAddedRowReady(next, args.path, rowIndex)
 
       // Update only this array, preserving the surrounding form, dirty state and autosave.
       dispatchFields({

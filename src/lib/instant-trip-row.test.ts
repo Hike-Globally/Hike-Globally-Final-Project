@@ -4,7 +4,7 @@ import type { fieldReducer as PayloadFieldReducer } from '@payloadcms/ui'
 import type { FormState } from 'payload'
 import { createElement, isValidElement } from 'react'
 
-import { prepareInstantTripRow } from './instant-trip-row'
+import { markAddedRowReady, prepareInstantTripRow } from './instant-trip-row'
 
 // Load the installed Payload reducer directly: its barrel also imports browser-only styles.
 const formModule = new URL('../../forms/Form/', import.meta.resolve('@payloadcms/ui'))
@@ -14,7 +14,20 @@ const { fieldReducer } = (await import(new URL('fieldReducer.js', formModule).hr
 const { mergeServerFormState } = (await import(
   new URL('mergeServerFormState.js', formModule).href
 )) as {
-  mergeServerFormState: (args: { currentState: FormState; incomingState: FormState }) => FormState
+  mergeServerFormState: (args: {
+    acceptValues?: boolean
+    currentState: FormState
+    incomingState: FormState
+  }) => FormState
+}
+const schemasModule = import.meta.resolve('@payloadcms/ui/forms/fieldSchemasToFormState')
+const { isRowCollapsed } = (await import(new URL('isRowCollapsed.js', schemasModule).href)) as {
+  isRowCollapsed: (args: {
+    collapsedPrefs?: string[]
+    field: { admin?: { initCollapsed?: boolean } }
+    previousRow?: Record<string, unknown>
+    row: { id: string }
+  }) => boolean
 }
 
 const emptyText = { initialValue: null, value: null, valid: true }
@@ -112,4 +125,89 @@ test('background form validation does not overwrite text entered immediately aft
   assert.equal(merged['contentSections.0.heading'].value, 'Typed before server responds')
   assert.equal(merged['contentSections.0.content'].valid, false)
   assert.ok(merged['contentSections.0.content'].customComponents?.Field)
+})
+
+/* --------------------------------------------------------------------------
+   The reported flicker: a row added with "+" opens and then shuts itself.
+   -------------------------------------------------------------------------- */
+
+const faqRow = { question: emptyText, answer: emptyText }
+const faqsField = { admin: { initCollapsed: true } }
+
+/** What the admin sees as the row is added: Payload's own reducer output, untouched. */
+function addRowTheDefaultWay(): FormState {
+  return fieldReducer({ faqs: { value: 0, rows: [], valid: true } }, {
+    subFieldState: faqRow,
+    path: 'faqs',
+    rowIndex: 0,
+    type: 'ADD_ROW',
+  })
+}
+
+test('ADD_ROW leaves `collapsed` off the new row, which is what lets the server decide it', () => {
+  const state = addRowTheDefaultWay()
+  const row = state.faqs.rows![0]
+  assert.equal('collapsed' in row, false, 'Payload creates the row without the key')
+  // isRowCollapsed only trusts the page when the key exists; otherwise it falls through to
+  // preferences (which cannot know a row created a second ago) and then to initCollapsed.
+  assert.equal(isRowCollapsed({ field: faqsField, previousRow: row, row: { id: row.id } }), true)
+})
+
+test('the next form-state merge therefore shuts the row the admin just opened', () => {
+  const current = addRowTheDefaultWay()
+  const { id } = current.faqs.rows![0]
+  const merged = mergeServerFormState({
+    currentState: current,
+    incomingState: { faqs: { rows: [{ collapsed: true, id, isLoading: false }], value: 1 } },
+  })
+  assert.equal(merged.faqs.rows![0].collapsed, true)
+})
+
+test('markAddedRowReady pins the row open, so the server stops re-deriving it', () => {
+  const state = markAddedRowReady(addRowTheDefaultWay(), 'faqs', 0)
+  const row = state.faqs.rows![0]
+  assert.equal(row.collapsed, false, 'the key is present, not merely falsy')
+  assert.equal(row.isLoading, false, 'and it is editable without a round trip')
+  assert.equal(isRowCollapsed({ field: faqsField, previousRow: row, row: { id: row.id } }), false)
+})
+
+test('a marked row survives the merge with its typed answer intact', () => {
+  const current = markAddedRowReady(addRowTheDefaultWay(), 'faqs', 0)
+  const { id } = current.faqs.rows![0]
+  current['faqs.0.answer'] = { initialValue: null, valid: true, value: 'Diamox, and descend.' }
+
+  // Build the server's row metadata the way fieldSchemasToFormState does, from the client's row:
+  // `isRowCollapsed()` says false, and the emitter only writes the key when it is true.
+  const collapsed = isRowCollapsed({ field: faqsField, previousRow: current.faqs.rows![0], row: { id } })
+  const serverRow = { ...(collapsed ? { collapsed: true } : {}), id, isLoading: false }
+
+  const merged = mergeServerFormState({
+    currentState: current,
+    incomingState: {
+      // Validation disagrees with the typed answer; it must not delete it either.
+      'faqs.0.answer': { errorMessage: 'Required at save', initialValue: null, valid: false, value: null },
+      faqs: { rows: [serverRow], value: 1 },
+    },
+  })
+  assert.equal(collapsed, false, 'the row is reported open, not re-derived from initCollapsed')
+  assert.equal(merged.faqs.rows![0].collapsed, false)
+  assert.equal(merged['faqs.0.answer'].value, 'Diamox, and descend.')
+})
+
+test('an explicit save (acceptValues) still trusts the client row, not initCollapsed', () => {
+  const current = markAddedRowReady(addRowTheDefaultWay(), 'faqs', 0)
+  const { id } = current.faqs.rows![0]
+  const merged = mergeServerFormState({
+    acceptValues: true,
+    currentState: current,
+    incomingState: { faqs: { rows: [{ id, isLoading: false }], value: 1 } },
+  })
+  assert.equal(merged.faqs.rows![0].collapsed, false)
+})
+
+test('markAddedRowReady ignores a row that is not there', () => {
+  const state: FormState = { faqs: { rows: [], valid: true, value: 0 } }
+  assert.equal(markAddedRowReady(state, 'faqs', 3), state, 'same object, untouched')
+  const empty: FormState = {}
+  assert.equal(markAddedRowReady(empty, 'missing', 0), empty)
 })

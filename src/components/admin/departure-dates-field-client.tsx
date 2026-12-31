@@ -16,7 +16,7 @@ import {
   shiftMonthKey,
   toDateKey,
 } from '@/lib/departures'
-import { prepareInstantTripRow } from '@/lib/instant-trip-row'
+import { markAddedRowReady, prepareInstantTripRow } from '@/lib/instant-trip-row'
 
 type AdminScheduledRow = {
   rowIndex: number
@@ -108,9 +108,7 @@ export default function DepartureDatesFieldClient({
         rowIndex: targetIndex,
         subFieldState,
       })
-      const row = next[props.path].rows![targetIndex]
-      row.isLoading = false
-      row.collapsed = false
+      markAddedRowReady(next, props.path, targetIndex)
 
       dispatchFields({
         type: 'UPDATE_MANY',
