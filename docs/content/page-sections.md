@@ -96,7 +96,21 @@ Two things worth knowing, because they are what made the block appear to vanish:
 - Content Section, Hotel, Itinerary and departure rows are added by a custom instant-array
   component (`src/components/admin/instant-trip-array.tsx`). A row added on the page builds its
   editor from the same shared editor, so the **first, newly added** Content Section has the block
-  menu too — not just rows that came back from the server after a save.
+  menu too — not just rows that came back from the server after a save. The same component also
+  drives Inclusions, Exclusions, the **Packing list**, and every **FAQ** category (trips, posts and
+  news alike), which is why adding a row anywhere opens it immediately instead of waiting on a
+  round trip.
+- Keeping that row **open** is deliberate, and fragile. Payload's own "add row" state records no
+  `collapsed` value, and a list whose rows start folded (`admin.initCollapsed`) is exactly the kind
+  of list an editor adds to. So the background form check that runs a quarter-second after typing
+  used to re-derive the row as folded — `isRowCollapsed()` only reads back what the page already
+  decided if that decision is present — and the freshly opened row snapped shut in front of the
+  editor, hiding whatever had just been typed. A row that is still flagged as loading does the same
+  thing more loudly: Payload swaps the row's fields for a shimmer placeholder until the server
+  answers, so the box being typed into leaves the page. `markAddedRowReady()`
+  (`src/lib/instant-trip-row.ts`) writes both decisions down instead of leaving them implied, and
+  the tests in `src/lib/instant-trip-row.test.ts` assert it against Payload's real rule rather than
+  a copy of it.
 
 **How to insert it.** Place the cursor between two paragraphs and either:
 

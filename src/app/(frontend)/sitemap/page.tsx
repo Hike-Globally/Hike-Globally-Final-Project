@@ -348,7 +348,7 @@ export default async function SitemapPage() {
             </span>
           </div>
 
-          <h1 id="sitemap-title" className="ia-hero__title">
+          <h1 id="sitemap-title" className="hero-title ia-hero__title">
             Visual Sitemap &amp; <em>Information Flow</em>
           </h1>
 

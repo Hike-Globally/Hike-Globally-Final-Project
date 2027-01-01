@@ -96,12 +96,10 @@
   background: var(--color-sage-light);
 }
 
+/* Colour and measure only. The type itself comes from the shared `.hero-title`
+   role (globals.css), which this h1 also carries — re-declaring a family or a
+   size here would override it, because this sheet loads after globals. */
 .ia-hero__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.75rem, 5.2vw, 4.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
   color: var(--color-paper);
   max-width: 18ch;
 }

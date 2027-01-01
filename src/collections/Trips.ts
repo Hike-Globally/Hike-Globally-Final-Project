@@ -747,7 +747,10 @@ export const Trips: CollectionConfig = {
               type: 'array',
               localized: true,
               labels: { singular: 'Included item', plural: "What's included" },
-              admin: { width: '50%' },
+              admin: {
+                width: '50%',
+                components: { Field: '@/components/admin/instant-trip-array' },
+              },
               fields: [{ name: 'item', type: 'text', required: true }],
             },
             {
@@ -755,7 +758,10 @@ export const Trips: CollectionConfig = {
               type: 'array',
               localized: true,
               labels: { singular: 'Excluded item', plural: "What's not included" },
-              admin: { width: '50%' },
+              admin: {
+                width: '50%',
+                components: { Field: '@/components/admin/instant-trip-array' },
+              },
               fields: [{ name: 'item', type: 'text', required: true }],
             },
           ],

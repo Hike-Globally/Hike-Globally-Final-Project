@@ -76,7 +76,7 @@ test('news shares the blog archive canvas and heading structure, including top c
   assert.match(css, /padding: clamp\(6rem, 8vw, 8rem\)/)
   assert.match(page, /import '\.\.\/blog\/blog\.css'/)
   assert.match(page, /<div data-news-page="">/)
-  assert.match(page, /<header className="blog-archive-intro">\s*<h1>/)
+  assert.match(page, /<header className="blog-archive-intro">\s*<h1 className="hero-title/)
 })
 
 test('news sidebar does not depend on article headings and remains available on mobile', () => {

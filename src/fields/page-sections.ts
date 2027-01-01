@@ -29,7 +29,13 @@ export function pageSectionsField(options: { label: string; value: string }[]): 
       initCollapsed: true,
       description:
         'Drag rows to set the page order. Link preview and Multi-URL Preview rows are repeatable; empty sections stay hidden.',
-      components: { RowLabel: '@/components/admin/page-section-label' },
+      // `Field` builds every added row locally (`markAddedRowReady`), which is what keeps the new
+      // row open: without it the next form-state request re-derives `collapsed` from
+      // `initCollapsed` below and shuts the section the editor just started typing in.
+      components: {
+        Field: '@/components/admin/instant-trip-array',
+        RowLabel: '@/components/admin/page-section-label',
+      },
     },
     fields: [
       {

@@ -5,8 +5,19 @@ import type { ComponentProps } from 'react'
 
 import InstantTripArrayClient from './instant-trip-array-client'
 
-/** Prepare an empty row with the form, rather than waiting for a server round trip on Add. */
+/**
+ * Prepare an empty row with the form, rather than waiting for a server round trip on Add.
+ *
+ * Used by every repeatable list an editor types content into — trip highlights, itineraries,
+ * content sections, hotels, inclusions, exclusions, the packing list, each FAQ category, the page
+ * builder and its Multi-URL Preview rows — across Trips, Blog and News. The schema path therefore
+ * has to come from the field's own collection rather than be assumed: a wrong schema path quietly
+ * loses field permissions and conditional re-rendering, which is the class of bug this component
+ * exists to prevent.
+ */
 export default async function InstantTripArray(props: ArrayFieldServerProps) {
+  const { clientField, collectionSlug, field, permissions, readOnly, req } = props
+  const schemaPath = props.schemaPath ?? `${collectionSlug ?? 'trips'}.${field.name}`
   const { clientField, field, permissions, readOnly, req } = props
   // `schemaPath` is normally supplied by Payload. Keep the fallback collection-aware because this
   // component is also used by the shared FAQ arrays on Blog and News documents.

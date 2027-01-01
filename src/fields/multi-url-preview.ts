@@ -111,7 +111,13 @@ export function multiUrlPreviewFields({
         className: 'hg-multi-url-preview__links',
         initCollapsed: true,
         description: `Add up to ${MAX_PREVIEW_LINKS} URLs, then drag to reorder. Blank rows are hidden.`,
-        components: { RowLabel: '@/components/admin/multi-preview-link-label' },
+        // `Field` keeps an added row open: this array starts folded (initCollapsed) and Payload's
+        // ADD_ROW records no collapse decision, so the next form-state request would otherwise
+        // re-derive it from initCollapsed and shut the row the editor just started filling in.
+        components: {
+          Field: '@/components/admin/instant-trip-array',
+          RowLabel: '@/components/admin/multi-preview-link-label',
+        },
       },
       fields: [
         {

@@ -80,8 +80,8 @@
    Hero — one band and one type scale on every page (the homepage's, promoted to
      the whole site; see `--hero-*` in `@theme` and the `.hero-region` /
      `.hero-title` / `.hero-description` rules further down): exactly one
-     viewport tall, a 42 → 72px display headline with its italic accent line,
-     and a 17 → 18px standfirst.
+     viewport tall, a 42 → 72px Cal Sans headline with its Instrument Serif
+     italic accent line, and a 17 → 18px standfirst.
    ========================================================================== */
 
 @theme {
@@ -234,10 +234,17 @@
 
        role         track                size / line-height
        headline     .hero-title          min(clamp(42px … 72px), 53svh − 14.25rem)
-       accent line  <i> inside the title same size, Instrument Serif italic
+                                        Cal Sans 400, tracked −0.005em, 1.1
+       accent line  <i>/<em> in the      same size, Instrument Serif italic
+                    title
        description  .hero-description    next to `lead`  17px → 18px / 1.7
                                         (a page names its own standfirst class
                                         and the hero rules make it match)
+
+     The headline's own font is declared on `.hero-title` and not on a utility,
+     so a hero cannot come out in the display serif, the archive's semi-bold or
+     the information pages' oversized serif just because that is what the page
+     around it happens to set.
 
      The `53svh - 14.25rem` ceiling is what keeps the copy visible on a short
      screen: the band is one viewport tall, so a headline can only grow while
@@ -1314,18 +1321,21 @@
    Hero regions — one full-screen band, one type scale
    ==========================================================================
    Every page on the site opens with a hero: the homepage's video plate, a CMS
-   page's `hero` block, the three listing banners (`/trips`, `/destinations`,
-   `/blog`), the trip, destination and article mastheads, and `/inquiry`'s page
-   header.
+   page's `hero` block, the listing banners (`/trips`, `/destinations`,
+   `/places`, `/authors`), the `/places/[slug]` category plate, the archive
+   intros (`/blog`, `/news`), the trip, destination, article and news
+   mastheads, the About and Contact plates, the legal pages and the sitemap.
 
    They share one set of classes, so a new hero cannot drift away from the rest:
 
      .hero-region       the band itself — exactly one viewport tall
                         (`--hero-min-height` in `@theme`), and never shorter
                         than the copy inside it
-     .hero-title        the h1 — the homepage hero's headline size
-     .hero-title i      its italic accent line (the `<i>…</i>` an editor
-                        writes into a heading, parsed by `lib/inline-emphasis`)
+     .hero-title        the h1 — the homepage hero's headline: Cal Sans, at the
+                        homepage hero's size
+     .hero-title i/em   its italic accent line (the `<i>…</i>` an editor
+                        writes into a heading, parsed by `lib/inline-emphasis`,
+                        and the `<em>…</em>` the hand-written heroes use)
      .hero-description  the standfirst under it — the homepage hero's lead size
 
    These rules are deliberately *unlayered* plain CSS. Unlayered rules beat
@@ -1346,7 +1356,21 @@
 }
 
 .hero-title {
+  /* The homepage hero's voice, declared on the role itself rather than left to
+     the utilities sitting next to it in the markup. That is what makes the
+     headline identical everywhere: a hero heading keeps this family, weight and
+     tracking even on pages that put no utility on the `h1` (the blog and news
+     archives, the information/legal heroes) and even where a page's own sheet
+     sets `font-weight` on a bare `h1`.
+
+     `font-weight: 400` is not decoration. Cal Sans ships a single 400 cut (see
+     `src/app/(frontend)/layout.tsx`), so an inherited 600/650 would make the
+     browser synthesise a bold out of a face that has none. */
+  font-family: var(--font-cal);
   font-size: var(--hero-title-size);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: var(--text-hero--line-height);
   /* The headline's measure. Two floors, whichever is larger:
        · 12.5em  — the headline's own width (≈ the 896px `max-w-4xl` cap the
                    markup carries at the 72px desktop size), so the column
@@ -1361,6 +1385,11 @@
 
 /* The emphasized part of a hero heading — the homepage's second line.
 
+   Written as `<i>…</i>` by an editor in a CMS heading (`lib/inline-emphasis`)
+   and as `<em>…</em>` in the hand-authored heroes (About, Contact, the sitemap);
+   both get the same treatment, so an accent line cannot come out a different
+   face depending on which kind of page it belongs to.
+
    `display: block` is what actually makes it a second line: deterministic at
    every viewport width, rather than relying on large copy happening to wrap.
 
@@ -1368,7 +1397,7 @@
    `font-weight` and any inherited negative tracking have to be reset —
    otherwise the browser synthesises a bold out of a face that has none and
    squeezes letterforms that were drawn to be loose. */
-.hero-title i {
+.hero-title :is(i, em) {
   display: block;
   margin-top: 0.05em;
   font-family: var(--font-serif-accent);
@@ -1377,14 +1406,6 @@
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.08;
-}
-
-/* The homepage hero's first line is set in Cal Sans; the `<i>` accent line
-   below it keeps the Instrument Serif italic treatment above. Cal Sans is a
-   display face drawn with tight spacing, so the headline's slight negative
-   tracking from `heading-display` is left in place. */
-.hero-title--cal {
-  font-family: var(--font-cal);
 }
 
 /* The hero standfirst. Pairs with the `lead` utility on the pages whose markup
@@ -1408,7 +1429,7 @@
     font-size: min(var(--text-hero), 8vh);
   }
 
-  .hero-title i {
+  .hero-title :is(i, em) {
     font-size: min(var(--text-hero), 6vh);
   }
 

@@ -1938,7 +1938,8 @@ const run = async () => {
     const copy = {
       eyebrow: 'Nepal · Himalaya',
       // The `<i>` is the hero's accent line: Instrument Serif italic under the
-      // Cal Sans first line on the homepage (see `.hero-title--cal`).
+      // Cal Sans first line, on the homepage and on every other hero (see the
+      // `.hero-title` role in globals.css).
       heading: 'Discover Global <i>Adventures with Hike Globally</i>',
       subheading:
         'Explore family tours, trekking adventures, and practical travel guides to inspire your next journey across Nepal and destinations worldwide.',

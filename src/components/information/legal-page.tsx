@@ -20,7 +20,7 @@ export function LegalPage({
       <header className="legal-hero" data-header-hero>
         <div className="container-content">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
-          <h1>{title}</h1>
+          <h1 className="hero-title">{title}</h1>
           <p>{description}</p>
         </div>
       </header>
