@@ -53,9 +53,14 @@
    `.hero-description` from `globals.css`: one full-screen band, the 42 → 72px
    display headline and its Instrument Serif italic accent line. On the
    homepage, the hero standfirst steps down from `--text-lead` to `--text-body`
-   to match the reduced section intros below it. */
+   to match the reduced section intros below it.
+
+   Both headline lines also share one colour: the h1's own `text-white` paints
+   the first line ("Discover Global") and the `<i>` accent line ("Adventures
+   with Hike Globally") inherits it, instead of the accent line being tinted
+   ember red. Only the type treatment above stays homepage-specific. */
 [data-homepage] .hero-title i {
-  color: #C24B38;
+  color: inherit;
 }
 
 [data-homepage] .hero-description {
