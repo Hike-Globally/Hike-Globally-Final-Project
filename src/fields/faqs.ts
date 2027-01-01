@@ -23,8 +23,6 @@ export function faqFields(): ArrayField[] {
     label: heading,
     labels: { singular: 'FAQ', plural: 'FAQs' },
     admin: {
-      initCollapsed: true,
-      components: { Field: '@/components/admin/instant-trip-array' },
       // Payload's default array add waits for a server-rendered row. On large localized forms that
       // response can arrive after the editor has started typing, collapsing the row and replacing
       // its local state. Build the row synchronously so it stays open and its content is retained.
