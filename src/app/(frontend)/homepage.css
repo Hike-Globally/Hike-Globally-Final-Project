@@ -61,6 +61,14 @@
    now inherits the heading's own colour, exactly as it does on every other hero
    — so "Discover Global" and "Adventures with Hike Globally" always match,
    image hero (`text-white`) or not (`text-ink`). */
+   Both headline lines also share one colour: the h1's own `text-white` paints
+   the first line ("Discover Global") and the `<i>` accent line ("Adventures
+   with Hike Globally") inherits it, instead of the accent line being tinted
+   ember red. Only the type treatment above stays homepage-specific. */
+[data-homepage] .hero-title i {
+  color: inherit;
+}
+
 [data-homepage] .hero-description {
   font-size: var(--home-hero-description-size);
   line-height: var(--text-body--line-height);
