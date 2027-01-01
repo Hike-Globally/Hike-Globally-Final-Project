@@ -779,6 +779,11 @@ export const Trips: CollectionConfig = {
           type: 'array',
           localized: true,
           labels: { singular: 'Packing item', plural: 'Packing list items' },
+          admin: {
+            // Keep a newly added row local and open instead of allowing Payload's delayed
+            // server-rendered row to replace content entered immediately after clicking Add.
+            components: { Field: '@/components/admin/instant-trip-array' },
+          },
           fields: [
             {
               type: 'row',

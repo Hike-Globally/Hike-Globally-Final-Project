@@ -67,6 +67,10 @@ test('FAQ fields are one localized question/answer list per category, in order',
   for (const field of fields) {
     assert.equal(field.type, 'array')
     assert.equal(field.localized, true)
+    assert.equal(field.admin?.initCollapsed, true)
+    assert.deepEqual(field.admin?.components, {
+      Field: '@/components/admin/instant-trip-array',
+    })
     assert.deepEqual(
       field.fields.map((subfield) => ('name' in subfield ? subfield.name : null)),
       ['question', 'answer'],
