@@ -33,7 +33,7 @@ export function RecentNews({ posts }: { posts: NewsCard[] }) {
                   />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-sm leading-snug font-medium text-ink group-hover:underline group-hover:underline-offset-4">
+                  <span className="block text-sm leading-snug font-medium text-ink">
                     {post.title}
                   </span>
                   <time dateTime={date} className="mt-2 block text-xs text-slate-80">

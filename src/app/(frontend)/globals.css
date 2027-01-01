@@ -597,6 +597,14 @@
     text-wrap: pretty;
   }
 
+  /* Interactive labels use colour, fill, border, and focus states instead of
+     text underlines. Include nested <u> nodes in links and controls, but leave
+     other decorations such as strikethrough pricing untouched. */
+  :is(a, button, [role='button'], [role='link'], [data-slot='button']),
+  :is(a, button, [role='button'], [role='link'], [data-slot='button']) u {
+    text-decoration: none !important;
+  }
+
   /* Every button across the frontend carries a 7px corner radius on all sides. */
   button,
   [type='button'],
